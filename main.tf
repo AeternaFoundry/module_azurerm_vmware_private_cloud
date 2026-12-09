@@ -24,5 +24,15 @@ resource "azurerm_vmware_private_cloud" "vmware_private_clouds" {
   management_cluster {
     size = each.value.management_cluster.size
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

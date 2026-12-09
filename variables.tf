@@ -12,12 +12,17 @@ Required:
 Optional:
     - internet_connection_enabled
     - nsxt_password
-    - nsxt_password_key_vault_id (alternative to nsxt_password - read from Key Vault instead)
-    - nsxt_password_key_vault_secret_name (alternative to nsxt_password - read from Key Vault instead)
+    - nsxt_password_key_vault_id (with nsxt_password_key_vault_secret_name, reads nsxt_password from Key Vault instead)
+    - nsxt_password_key_vault_secret_name (with nsxt_password_key_vault_id, reads nsxt_password from Key Vault instead)
     - tags
     - vcenter_password
-    - vcenter_password_key_vault_id (alternative to vcenter_password - read from Key Vault instead)
-    - vcenter_password_key_vault_secret_name (alternative to vcenter_password - read from Key Vault instead)
+    - vcenter_password_key_vault_id (with vcenter_password_key_vault_secret_name, reads vcenter_password from Key Vault instead)
+    - vcenter_password_key_vault_secret_name (with vcenter_password_key_vault_id, reads vcenter_password from Key Vault instead)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -37,6 +42,12 @@ EOT
     management_cluster = object({
       size = number
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

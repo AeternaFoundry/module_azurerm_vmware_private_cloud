@@ -52,6 +52,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.vmware_private_clouds : (
+        (v.nsxt_password_key_vault_id == null) == (v.nsxt_password_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both nsxt_password_key_vault_id and nsxt_password_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.vmware_private_clouds : (
+        (v.vcenter_password_key_vault_id == null) == (v.vcenter_password_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both vcenter_password_key_vault_id and vcenter_password_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.vmware_private_clouds : (
         length(v.name) > 0
       )
     ])
@@ -92,10 +108,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.vmware_private_clouds : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.vmware_private_clouds : (
         contains(["av20", "av36", "av36t", "av36p", "av36pt", "av48", "av48t", "av52", "av52t", "av64"], v.sku_name)
       )
     ])
-    error_message = "must be one of: av20, av36, av36t, av36p, av36pt, av48, av48t, av52, av52t, av64"
+    error_message = "must be one of: \"av20\", \"av36\", \"av36t\", \"av36p\", \"av36pt\", \"av48\", \"av48t\", \"av52\", \"av52t\", \"av64\""
   }
   validation {
     condition = alltrue([
@@ -129,6 +153,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
